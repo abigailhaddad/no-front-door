@@ -1,0 +1,55 @@
+# Every parameter figures.ipynb and prepare_data.py use. Codes are OPM EHRI codes; quoted so YAML keeps them as text.
+
+ehri:
+  age_groups:                               # age_bracket values
+    "Under 25": ["LESS THAN 20", "20-24"]
+    "25-29": ["25-29"]
+    "30 and over": ["30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65 OR MORE"]
+  entry:                                    # "entry-level": professional or administrative work at the grades a bachelor's degree qualifies for
+    categories: ["P", "A"]                  # OPM occupational category: professional, administrative
+    pay_plans: ["GS", "GL", "GG"]
+    grades: [5, 7]
+    next_grade: 9
+  occupational_categories: {P: Professional, A: Administrative, T: Technical, C: Clerical, O: Other white collar, B: Blue collar}
+  # OPM moved park rangers from administrative to technical during 2024. Held to the current category in every year.
+  series_category_override: {"0025": "T"}
+  student_trainee_text: "STUDENT TRAINEE"   # series names containing this are the student trainee series
+  gs_like_pay_plans: ["GS", "GL", "GW", "GG"]
+  permanent_appointment_codes: ["10", "15", "30", "32", "35", "36", "38", "50", "55"]
+  appointment_groups:                       # appointment_type_code
+    "Schedule B, permanent (Federal Career Intern Program's appointment type)": ["32"]
+    "Schedule D (Pathways)": ["35", "45"]
+    "Competitive service, permanent": ["10", "15"]
+  pooled_years: [2019, 2024]                # full calendar years averaged
+  compare_years: [2024, 2025, 2026]         # compared over January through the latest month in the data
+  analyst_series: ["0343"]                  # management and program analysis
+  grade_chart: {age_brackets: ["20-24"], year: 2024}
+  high_grade: {grade: 14, series: ["2210"], first_year: 2019}   # IT management, the series Tech Force hires into
+  pathways_labels: {INTERN: "Pathways interns", "RECENT GRAD": "Recent graduates", "STUDENT TRAINEE": "Student trainees", PMF: "Presidential Management Fellows"}
+
+postings:
+  hf_dataset: abigailhaddad/usajobs-scraping
+  revision: b66a39bb42f7eadefc514bbede29382dc43d05b1   # pinned
+  years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  window_last_month: 8                      # January through August of each year
+  public_path: "The public"
+  pathways_paths: ["Students", "Recent graduates"]
+  internal_path: "Internal to an agency"
+  recent_graduates_path: "Recent graduates"
+  department:                               # one department, every posting of one year
+    name: "Department of Transportation"
+    year: 2026
+    last_month: 11
+    entry_grades: {GS: ["5", "7", "05", "07"], GL: ["5", "7", "05", "07"], GG: ["5", "7", "05", "07"], FG: ["5", "7"], FV: ["F"]}   # FG and FV are FAA pay plans
+
+pmf:
+  finalist_page: "https://web.archive.org/web/20240518094443/https://apply.pmf.gov/finalists.aspx"
+  class_year: "2024"
+  merge_prefixes: ["GEORGETOWN", "JOHNS HOPKINS", "GEORGE WASHINGTON", "HARVARD", "YALE"]   # sub-schools listed separately, counted as one university
+  top_n: 15
+
+charts:
+  colors: ["#257de0", "#f47230", "#00b894"]
+  muted: "#b8c7d9"
+  ink: "#191919"
+  ink_secondary: "#666666"
