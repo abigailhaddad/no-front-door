@@ -36,6 +36,7 @@ postings:
   pathways_paths: ["Students", "Recent graduates"]
   internal_path: "Internal to an agency"
   recent_graduates_path: "Recent graduates"
+  students_path: "Students"
   department:                               # one department, every posting of one year
     name: "Department of Transportation"
     year: 2026

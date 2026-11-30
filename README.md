@@ -38,7 +38,7 @@ builds them from the sources above, and reads the department's postings and the 
 - A posting is entry-level if its first series is professional or administrative and its lowest grade is GS-5 or GS-7.
   It is open to the public if it lists that hiring path, for students or recent graduates only if it lists one of
   those and not the public, and restricted otherwise.
-- For the single department, a posting is "only" for a group when that group is the one hiring path it lists. Its
+- For the single department, a posting is "only" for a group (people inside the agency, students, recent graduates) when that group is the one hiring path it lists. Its
   entry grades include the FAA pay bands in `postings.department.entry_grades`.
 - PMF finalists are counted by the institution that issued the advanced degree. Schools of the universities in
   `pmf.merge_prefixes` are counted together.
