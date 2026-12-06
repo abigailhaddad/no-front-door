@@ -128,3 +128,9 @@ python get_data.py          # fills data/ (and data/raw/) for whatever is missin
 jupyter nbconvert --to notebook --execute --inplace figures.ipynb
 jupyter nbconvert --to notebook --execute --inplace post_numbers.ipynb
 ```
+
+## Archived sources
+
+[`sources/`](sources/) holds saved copies of the outside documents behind the post's statements about the Federal Career Intern
+Program, Pathways and the PMF program (executive orders, Federal Register rules, MSPB and GAO reports, news coverage, the PMF finalist
+lists), so what each said can be checked even if the page changes. `config.yaml` links each statement to its online source.
