@@ -1,8 +1,10 @@
-# No front door for new grads: the figures
+# No front door for new grads: the data, the figures and the numbers
 
-The figures behind the numbers in the post. [`figures.ipynb`](figures.ipynb) reads the files in `data/` and the
-parameters in [`config.yaml`](config.yaml) and draws every figure below. Each number is printed on its figure.
-None is typed into the notebook or this README.
+Everything behind the post, in one repo. [`get_data.py`](get_data.py) builds `data/` from public sources.
+[`figures.ipynb`](figures.ipynb) reads `data/` and the parameters in [`config.yaml`](config.yaml) and draws every figure
+below; each number is printed on its figure. [`post_numbers.ipynb`](post_numbers.ipynb) computes every number in the
+post's text, asserts it against the post's wording, and re-counts it a second way. None of these numbers is typed into
+a notebook or this README. The repo does not depend on any other repo.
 
 ## Data
 
@@ -19,8 +21,38 @@ None is typed into the notebook or this README.
 - **PMF finalists**: the institution column of the finalist list on apply.pmf.gov, from the archived copy named in
   `config.yaml` (`data/pmf_finalist_institutions.csv`). Finalists' names are not kept.
 
-`prepare_data.py` builds `data/`. It cuts the EHRI, postings and CALC files from the `young-fed-hiring` repo, which
-builds them from the sources above, and reads the department's postings and the PMF page from the web.
+`get_data.py` builds `data/` from those sources and nothing else. Each output is built only if its file is missing, so
+delete a file to rebuild it. It downloads the monthly EHRI files named in `data/files_read.csv` to `data/raw/` (about
+260 files; **not committed**, listed in `.gitignore`), groups them into the files above, reads the postings from the
+pinned revision, and fetches the PMF page. Besides the files above it writes `data/new_hires_by_agency.parquet` (agency
+subelement, series, pay plan, grade and category, for the footnote on one agency) and `data/new_hires_by_veteran.parquet`
+(appointment type and veteran status).
+
+**CALC is a live snapshot.** The CALC API has no version pin: pulling it again takes a new snapshot, and the count and
+median in the post can move. `get_data.py` pulls it only when `data/calc_entry_rates.parquet` is missing. The committed
+file is the snapshot the post uses, and its pull time is in the `_timestamp` column. The EHRI and postings sources are
+pinned (file list and dataset revision), so rebuilding them reproduces the same files.
+
+## Checking the numbers
+
+`post_numbers.ipynb` follows the post section by section, one code cell per claim. Each cell:
+
+1. computes the number from `data/` with pandas;
+2. asserts the post's wording about it ("barely", "about a third", "nearly half" and so on), so a change in the data
+   that makes a sentence untrue stops the run;
+3. re-counts it a second way and asserts the two agree exactly. Counts of hires are re-counted from the raw EHRI files in
+   `data/raw/` with DuckDB SQL, without using the grouped files. Counts of postings are re-counted from the pinned
+   HuggingFace month files, read over the network with DuckDB's JSON functions rather than the pandas path in
+   `get_data.py`. The CALC figures are re-read and re-counted by DuckDB straight from the parquet file;
+4. prints the number next to its source with `say(...)`.
+
+Facts that come from outside the data (court rulings, GAO and MSPB reports, executive orders, company filings, the
+Reuters report of the air traffic controller applications) are in `config.yaml` with their sources and are printed beside
+the numbers. They are not checked against the sources by the notebook, and the Reuters page blocks automated fetches.
+The notebook does check the PMF figures it quotes against the archived finalist list.
+
+Running it needs `data/raw/` (run `get_data.py` first) and network access to HuggingFace for the postings checks.
+HuggingFace sometimes answers 429 when many files are opened at once; the notebook waits and retries.
 
 ## Method
 
@@ -52,6 +84,10 @@ builds them from the sources above, and reads the department's postings and the 
   pay bands with no GS grade and are not in it.
 - Schedule B permanent appointments are not a flag for the Federal Career Intern Program. Other authorities used the
   same appointment type.
+- Category backfill: hires with no occupational category filed are left out of the entry-level counts from 2010 on. The
+  notebook prints how many there are and checks that none of them is entry-level. Hires before 2010 depend on the
+  backfill, and the second checks in `post_numbers.ipynb` can only re-count years where a category is filed.
+- The veteran flag exists only for records in files from January 2010 on, so veteran shares start there.
 - A posting is not a job. One posting can fill one position or many.
 - The FAA pay bands treated as entry grades are our reading of which bands sit at about GS-5 to GS-7.
 - The PMF list covers finalists who agreed to be listed, shows the graduate institution and not the undergraduate
@@ -88,6 +124,7 @@ builds them from the sources above, and reads the department's postings and the 
 ## Reproduce
 ```bash
 pip install -r requirements.txt
+python get_data.py          # fills data/ (and data/raw/) for whatever is missing
 jupyter nbconvert --to notebook --execute --inplace figures.ipynb
+jupyter nbconvert --to notebook --execute --inplace post_numbers.ipynb
 ```
-To rebuild `data/`: `python prepare_data.py ../young-fed-hiring`.
