@@ -65,6 +65,8 @@ charts:
     grade_chart: {through: "#008a17", above: "#b7dcbd", through_grade: 7}                   # green: grades 1 to through_grade, the rest tinted
     under25_gs14: {series: "#9b4dca", other: "#dcc8ec"}                                         # purple
     appointment_type: ["#f47230", "#00b894", "#257de0", "#cfd6de"]                              # orange, aqua, blue, gray for "other"
+    appointment_labels: ["Federal Career Intern Program (Schedule B)", "Pathways (Schedule D)", "Competitive service", "Other"]   # short names, same order as ehri.appointment_groups + other
+    appointment_marker: {year: 2011, text: "FCIP ends\nMarch 2011"}      # policy.fcip.ended
   ink: "#191919"
   ink_secondary: "#666666"
 
