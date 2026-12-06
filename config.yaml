@@ -52,5 +52,11 @@ pmf:
 charts:
   colors: ["#257de0", "#f47230", "#00b894"]
   muted: "#b8c7d9"
+  # The three figures in the post each get their own hues, so no color means two different things across them.
+  # Checked with the dataviz skill's validate_palette.js: every pair of the five hues is >= 15 apart for normal vision.
+  post_figures:
+    grade_chart: {through: "#008a17", above: "#b7dcbd", through_grade: 9}                   # green: grades 1 to through_grade, the rest tinted
+    under25_gs14: {series: "#9b4dca", other: "#dcc8ec"}                                         # purple
+    appointment_type: ["#f47230", "#00b894", "#257de0", "#cfd6de"]                              # orange, aqua, blue, gray for "other"
   ink: "#191919"
   ink_secondary: "#666666"
