@@ -26,7 +26,8 @@ delete a file to rebuild it. It downloads the monthly EHRI files named in `data/
 260 files; **not committed**, listed in `.gitignore`), groups them into the files above, reads the postings from the
 pinned revision, and fetches the PMF page. Besides the files above it writes `data/new_hires_by_agency.parquet` (agency
 subelement, series, pay plan, grade and category, for the footnote on one agency) and `data/new_hires_by_veteran.parquet`
-(appointment type and veteran status).
+(appointment type and veteran status), and `data/trainee_hires.parquet` (agency,
+Pathways group and appointment type, for the long series of Pathways-group hires).
 
 **CALC is a live snapshot.** The CALC API has no version pin: pulling it again takes a new snapshot, and the count and
 median in the post can move. `get_data.py` pulls it only when `data/calc_entry_rates.parquet` is missing. The committed
@@ -67,6 +68,9 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
 - Each new hire gets one job type: student trainee series, entry-level professional, professional or administrative
   at the next grade, professional or administrative at other grades or pay plans, and otherwise OPM's occupational
   category.
+- The long Pathways-group series uses OPM's `pathways_group` field over the same months each year, and shows
+  Schedule D appointments next to it. The career intern program's share divides a published count by OPM's
+  new hires for the same fiscal year.
 - A posting is entry-level if its first series is professional or administrative and its lowest grade is GS-5 or GS-7.
   It is open to the public if it lists that hiring path, for students or recent graduates only if it lists one of
   those and not the public, and restricted otherwise.
@@ -79,6 +83,10 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
 ## Weaknesses
 
 - The latest months are undercounted. Agencies report some hires late.
+- OPM's `pathways_group` value for student trainees is almost never on Schedule D, the Pathways appointment type.
+  The notebook shows counts with and without them.
+- The published Pathways appointment count and the new hires counted here for the same fiscal year are different
+  measures, and the gap between them is not reconciled.
 - GS grade is a rough proxy for a job a new graduate could get. Some GS-5/7 hires are experienced people.
 - Before 2010 the entry-level count rests on each series' later category. From 2006 to 2011 many Defense hires were on
   pay bands with no GS grade and are not in it.

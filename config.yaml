@@ -33,6 +33,14 @@ ehri:
   grade_chart: {age_brackets: ["20-24"], year: 2024}
   high_grade: {grade: 14, series: ["2210"], first_year: 2019}   # IT management, the series Tech Force hires into
   pathways_labels: {INTERN: "Pathways interns", "RECENT GRAD": "Recent graduates", "STUDENT TRAINEE": "Student trainees", PMF: "Presidential Management Fellows"}
+  trainee:                                  # long series of Pathways-group hires, same months each year
+    first_year: 2015
+    schedule_d_codes: ["35", "45"]          # appointment_type_code: Schedule D, the Pathways appointment type
+    student_trainee_group: "STUDENT TRAINEE"  # pathways_group value
+    nrcs_subelement_code: "AG16"            # Natural Resources Conservation Service
+    faa_subelement_code: "TD03"             # Federal Aviation Administration
+    dot_agency_code: "TD"                   # Department of Transportation
+    grade_age_bracket: "20-24"
 
 postings:
   hf_dataset: abigailhaddad/usajobs-scraping
@@ -90,6 +98,7 @@ policy:
     pathways_rule: "Pathways final rule, 77 FR 28194, effective July 10, 2012: https://www.govinfo.gov/content/pkg/FR-2012-05-11/pdf/2012-11068.pdf"
     hires_fy2010: 21458          # Table 17a
     recent_graduates_fy2014: 3203   # Table 15
+    pathways_appointments_fy2014: 14979   # Table 15: interns, recent graduates and PMF; may include conversions and repeat actions
     opm_study: "OPM, Report on Special Study of the Pathways Programs, August 2016: https://www.opm.gov/policy-data-oversight/hiring-information/students-recent-graduates/reference-materials/report-on-special-study-of-the-pathways-programs.pdf"
   # Pathways and PMF facts quoted in the post.
   pathways:

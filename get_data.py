@@ -57,6 +57,12 @@ build("new_hires_by_agency.parquet", lambda o: con.execute(f"""COPY (SELECT pers
 build("new_hires_by_veteran.parquet", lambda o: con.execute(f"""COPY (SELECT personnel_action_effective_date_yyyymm AS eff, appointment_type_code,
     veteran_indicator, sum(CAST("count" AS INTEGER)) AS n FROM {src} WHERE {new} GROUP BY ALL ORDER BY eff) TO '{o}' (FORMAT parquet)"""))
 
+# New hires by agency, Pathways group and appointment type, from trainee.first_year on.
+build("trainee_hires.parquet", lambda o: con.execute(f"""COPY (SELECT personnel_action_effective_date_yyyymm AS eff, agency_code,
+    agency_subelement_code, coalesce(upper(trim(pathways_group)), '') AS pathways_group, appointment_type_code,
+    sum(CAST("count" AS INTEGER)) AS n FROM {src} WHERE {new} AND personnel_action_effective_date_yyyymm >= '{E['trainee']['first_year']}01'
+    GROUP BY ALL ORDER BY ALL) TO '{o}' (FORMAT parquet, COMPRESSION zstd)"""))
+
 # ---- USAJobs postings ----
 con.execute("INSTALL httpfs; LOAD httpfs;")
 hf = lambda y, m: f"hf://datasets/{P['hf_dataset']}@{P['revision']}/data/{y}_{m:02d}.parquet"
