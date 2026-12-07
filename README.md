@@ -113,6 +113,7 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
 ![Share of each age group's new hires by job type](figures/job_type_share_by_age.png)
 ![New hires on permanent appointments](figures/permanent_share_by_age.png)
 ![New hires aged 20 to 24 by grade](figures/hires_age_20_24_by_grade.png)
+![New hires aged 20 to 24 by grade and appointment](figures/hires_age_20_24_by_grade_schedule_d.png)
 ![Management and program analysts hired at the entry grades](figures/entry_analyst_hires.png)
 
 ### Who may apply

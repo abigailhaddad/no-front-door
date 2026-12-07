@@ -71,6 +71,7 @@ charts:
   # Checked with the dataviz skill's validate_palette.js: every pair of the five hues is >= 15 apart for normal vision.
   post_figures:
     grade_chart: {through: "#008a17", above: "#b7dcbd", through_grade: 7}                   # green: grades 1 to through_grade, the rest tinted
+    grade_by_appointment: {schedule_d: "#00b894", other: "#cfd6de"}                      # aqua is Pathways, as in appointment_type; gray is everyone else
     under25_gs14: {series: "#9b4dca", other: "#dcc8ec"}                                         # purple
     appointment_type: ["#f47230", "#00b894", "#257de0", "#cfd6de"]                              # orange, aqua, blue, gray for "other"
     appointment_labels: ["Federal Career Intern Program (Schedule B)", "Pathways (Schedule D)", "Competitive service", "Other"]   # short names, same order as ehri.appointment_groups + other
