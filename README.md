@@ -138,6 +138,25 @@ jupyter nbconvert --to notebook --execute --inplace figures.ipynb
 jupyter nbconvert --to notebook --execute --inplace post_numbers.ipynb
 ```
 
+## Transcripts and coursework footnote
+
+Separate from the two notebooks above. [`transcripts.ipynb`](transcripts.ipynb) computes how often one year's USAJobs ads
+say coursework, transcripts or academic record count for anything beyond meeting minimum qualifications, and how
+concentrated that is by hiring subagency. [`get_coursework_data.py`](get_coursework_data.py) builds its inputs from the
+dataset revision pinned under `coursework` in `config.yaml`.
+
+```bash
+python get_coursework_data.py   # reads the year's text over the network; working files go to data/raw/coursework/
+jupyter nbconvert --to notebook --execute --inplace transcripts.ipynb
+```
+
+Method: pattern rules on sentences from the qualification, requirement, evaluation, document and summary sections (not
+major duties), then every distinct matched wording read by hand (`sources/coursework_hand_review_2024.csv`). Weaknesses:
+the rules can miss phrasings; the unflagged sample in `sources/coursework_miss_check.csv` is too small to bound misses
+below the rate found; it measures what ads say, not what hiring managers do; reposted jobs count each time; some matches
+are agency template language that appears on every ad. OPM standards text in `sources/opm_qualification_standards.json`
+is used to separate preferences copied from OPM.
+
 ## Archived sources
 
 [`sources/`](sources/) holds saved copies of the outside documents behind the post's statements about the Federal Career Intern

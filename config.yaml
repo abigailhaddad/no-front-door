@@ -170,3 +170,10 @@ calc:                                       # GSA CALC ceiling rates (a live API
   min_years_experience: [0, 1]
   page_size: 500
   max_window: 10000                         # the API serves at most this many rows per filter; bigger slices are split
+
+# transcripts.ipynb / get_coursework_data.py (footnote on transcripts and coursework beyond minimum qualifications)
+coursework:
+  hf_dataset: abigailhaddad/usajobs-scraping
+  revision: d1801b499412bcecd41c3e07ff23a1fc3c4a1c9d   # pinned
+  start_month: "2024-01"   # postings by the month they opened (one source file per month)
+  end_month: "2024-12"
