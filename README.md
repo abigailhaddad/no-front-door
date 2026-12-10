@@ -20,7 +20,7 @@ Outside facts (court rulings, GAO and MSPB reports, executive orders, company fi
 | `post_numbers.ipynb` | Computes every number in the post, asserts the post's wording against it, and re-counts it a second way from the raw files. |
 | `transcripts.ipynb`, `get_coursework_data.py` | The transcripts and coursework footnote. |
 | `authority_3115/` | Counts 2024 USAJobs ads that cite 5 U.S.C. 3115. A lower bound: an ad that uses the authority without naming it is not counted. |
-| `config.yaml` | Every definition and parameter. Nothing is typed into the notebooks except the asserts that pin the post's wording. |
+| `config.yaml` | Every definition and parameter. Nothing is typed into the code except the asserts in `claims.py` that pin the post's wording. |
 
 ## Reproduce
 
