@@ -3,8 +3,8 @@
 Everything behind the post, in one repo. [`get_data.py`](get_data.py) builds `data/` from public sources.
 [`figures.ipynb`](figures.ipynb) reads `data/` and the parameters in [`config.yaml`](config.yaml) and draws every figure
 below; each number is printed on its figure. [`post_numbers.ipynb`](post_numbers.ipynb) computes every number in the
-post's text, asserts it against the post's wording, and re-counts it a second way. None of these numbers is typed into
-a notebook or this README. The repo does not depend on any other repo.
+post's text, asserts it against the post's wording, and re-counts it a second way. The only numbers typed into a notebook are the asserts in `post_numbers.ipynb` that pin the post's wording
+(for example "about a third" or a rounded count); everything else comes from `data/` and `config.yaml`. The repo does not depend on any other repo.
 
 ## Data
 
@@ -160,5 +160,5 @@ is used to separate preferences copied from OPM.
 ## Archived sources
 
 [`sources/`](sources/) holds saved copies of the outside documents behind the post's statements about the Federal Career Intern
-Program, Pathways and the PMF program (executive orders, Federal Register rules, MSPB and GAO reports, news coverage, the PMF finalist
-lists), so what each said can be checked even if the page changes. `config.yaml` links each statement to its online source.
+Program, Pathways and the PMF program (executive orders, Federal Register rules, MSPB and GAO reports, news coverage; the PMF finalist
+list is kept as institutions only, in `data/`, with no names), so what each said can be checked even if the page changes. `config.yaml` links each statement to its online source.
