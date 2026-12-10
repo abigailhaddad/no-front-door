@@ -15,6 +15,7 @@ Outside facts (court rulings, GAO and MSPB reports, executive orders, company fi
 | | |
 |---|---|
 | `get_data.py` | Builds `data/` from the sources above. Each file is built only if missing. |
+| `nfd.py`, `claims.py`, `plots.py` | The code behind the two notebooks: `nfd.py` loads the data and config and builds the raw-file DuckDB view; `claims.py` has one function per number in the post; `plots.py` one per figure. |
 | `figures.ipynb` | Draws every figure from `data/` and `config.yaml`. |
 | `post_numbers.ipynb` | Computes every number in the post, asserts the post's wording against it, and re-counts it a second way from the raw files. |
 | `transcripts.ipynb`, `get_coursework_data.py` | The transcripts and coursework footnote. |
