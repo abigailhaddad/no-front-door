@@ -85,9 +85,6 @@ policy:
   fcip:
     created: "Executive Order 13162, July 6, 2000: https://www.govinfo.gov/content/pkg/FR-2000-07-12/pdf/00-17829.pdf"
     no_public_notice: "MSPB, Federal Appointment Authorities, June 2008 (\"without public notice or competition\"): https://www.mspb.gov/studies/studies/Federal_Appointment_Authorities_Cutting_through_the_Confusion_350930.pdf"
-    hires_fy2001: 445            # all FCIP hires, Appendix A; the text says "about 400"
-    average_age_fy2001_2004: 30
-    hires_fy2001_source: "MSPB, Building a High-Quality Workforce: The Federal Career Intern Program, 2005: https://www.mspb.gov/studies/studies/Building_a_High_Quality_Workforce_The_Federal_Career_Intern_Program_224108.pdf"
     hires_fy2009: 26709
     hires_fy2009_source: "Partnership for Public Service testimony, May 19, 2010, citing OPM: https://oversight.house.gov/wp-content/uploads/2012/01/20100519McManus.pdf"
     share_of_gs579_prof_admin_hires_2008_pct: 50
@@ -98,18 +95,12 @@ policy:
     end_year: 2011
     pathways_rule: "Pathways final rule, 77 FR 28194, effective July 10, 2012: https://www.govinfo.gov/content/pkg/FR-2012-05-11/pdf/2012-11068.pdf"
     hires_fy2010: 21458          # Table 17a
-    recent_graduates_fy2014: 3203   # Table 15
     pathways_appointments_fy2014: 14979   # Table 15: interns, recent graduates and PMF; may include conversions and repeat actions
     opm_study: "OPM, Report on Special Study of the Pathways Programs, August 2016: https://www.opm.gov/policy-data-oversight/hiring-information/students-recent-graduates/reference-materials/report-on-special-study-of-the-pathways-programs.pdf"
   # Pathways and PMF facts quoted in the post.
   pathways:
     chco_survey: "Partnership for Public Service and Grant Thornton, Embracing Change, May 2014 (62 CHCOs and HR leaders): https://ourpublicservice.org/wp-content/uploads/2014/05/afaa2107859b3c3b3ba1a601c842f660-1413398928.pdf"
-    chco_limited_use_pct: 47             # used the programs "not at all" or "to a limited extent"
     applications_example: "more than 30,000 applications for 10 jobs when they were each posted for only five days"
-    eligibility_years: 2                 # 5 CFR 362.302(b)(1), 77 FR 28194
-    veteran_share_fcip_fy2010_pct: 12.1  # OPM 2016 study, Table 8
-    veteran_share_recent_grads_fy2014_pct: 37.2
-    opm_conclusion: "agencies are using the Pathways Programs as intended, to supplement, not replace, competitive examining"
   pmf:
     class_2024_finalists: 825
     class_2024_applicants: "more than 7,000"
@@ -118,14 +109,8 @@ policy:
     finalists_by_school_2024: {Georgetown: 60, Johns Hopkins: 55, George Washington: 29, Harvard: 28, Yale: 19}
     institutions_2024: 264
     placement: "PMF FAQ (archived January 7, 2025), \"on average, 50% of Finalists obtain appointments as Fellows\": https://web.archive.org/web/20250107012303/https://www.pmf.gov/become-a-pmf/faqs/"
-  analyst_base_pay: 110000        # Goldman Sachs first-year analyst base salary since August 2021
-  analyst_base_pay_source: "Bloomberg, August 2, 2021: https://www.bloomberg.com/news/articles/2021-08-02/goldman-sachs-bumps-junior-banker-pay-aligning-with-rivals"
-  early_career_target_pct: 33     # share of FY2027 external hires that should be early career
-  early_career_target_source: "OPM, Guidance on Annual Staffing Plans, July 30, 2026: https://www.opm.gov/chcoc/latest-memos/guidance-on-annual-staffing-plans.pdf"
-  tech_force_cohort: 1000         # fellows per annual cohort, 1- or 2-year terms
   tech_force_source: "OPM, Building the AI Workforce of the Future, December 15, 2025: https://www.opm.gov/chcoc/latest-memos/building-the-ai-workforce-of-the-future.pdf"
   pmf_ended_by: "Executive Order 14217, Commencing the Reduction of the Federal Bureaucracy, signed February 19, 2025, sec. 2(e): https://www.federalregister.gov/documents/2025/02/25/2025-03133/commencing-the-reduction-of-the-federal-bureaucracy"
-  pmf_rule_rescinded: "OPM final rule, Sunset of the Pathways Presidential Management Fellows Program, August 11, 2025: https://www.federalregister.gov/documents/2025/08/11/2025-15238/sunset-of-the-pathways-presidential-management-fellows-program"
   # Grade definition quoted in the post. 5 U.S.C. 5104(14)(A): "...work of exceptional difficulty and responsibility along special
   # technical, supervisory, or administrative lines which has demonstrated leadership and unusual attainments".
   gs14_definition: ["of exceptional difficulty and responsibility", "leadership and unusual attainments"]
@@ -135,15 +120,8 @@ policy:
   fcip_unions: "Government Executive, Obama ends popular internship program, creates new pathways to federal service, December 27, 2010 (NTEU: \"The current program circumvents merit principles and veteran's preference\"; AFGE: FCIP \"on the verge of replacing the competitive service\"): https://www.govexec.com/oversight/2010/12/obama-ends-popular-internship-program-creates-new-pathways-to-federal-service/32999/"
 
 contractors:
-  - {firm: "Booz Allen Hamilton", employees: 31500, as_of: "2026-03-31", federal_revenue_pct: 98, cleared_pct: 77,
-     source: "10-K for FY ended March 31, 2026: https://www.sec.gov/Archives/edgar/data/1443646/000162828026037521/bah-20260331.htm"}
-  - {firm: "Leidos", employees: 47000, as_of: "2026-01-02", federal_revenue_pct: 87, cleared_pct: 53,
-     interns: 900, interns_when: "summer 2025 (\"nearly 900\")", new_grads: 450, new_grads_when: "January to June 12, 2025 (\"more than 450\")",
-     source: "10-K for FY ended January 2, 2026: https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/ldos-20260102.htm; press release June 12, 2025: https://www.prnewswire.com/news-releases/leidos-welcomes-nearly-900-summer-interns-from-290-colleges-and-universities-302480478.html"}
-  - {firm: "SAIC", employees: 23000, as_of: "fiscal 2026", federal_revenue_pct: 98, interns: 200, interns_when: "fiscal 2026 (\"more than 200\")",
-     source: "10-K for FY ended January 30, 2026: https://www.sec.gov/Archives/edgar/data/1571123/000157112326000029/saic-20260130.htm"}
-  - {firm: "CACI", employees: 27000, as_of: "2026-06-30", federal_revenue_pct: 95.6, interns: 268, interns_when: "summer 2025",
-     source: "10-K for FY ended June 30, 2026: https://www.sec.gov/Archives/edgar/data/16058/000162828026054195/caci-20260630.htm; CACI post, Oct 27, 2025 (reposted): https://www.sustainabilityhq.com/?p=283477"}
+  - {firm: "Leidos", interns: 900, interns_when: "summer 2025 (\"nearly 900\")",
+     source: "press release June 12, 2025: https://www.prnewswire.com/news-releases/leidos-welcomes-nearly-900-summer-interns-from-290-colleges-and-universities-302480478.html"}
 
 atc:
   series: ["2152"]
@@ -155,21 +133,8 @@ atc:
   gao_report: "GAO-26-107320, Air Traffic Control Workforce: FAA Should Establish Goals and Better Assess Its Hiring Processes, December 17, 2025: https://www.gao.gov/products/gao-26-107320"
   gao_blog: "GAO WatchBlog, January 6, 2026: https://www.gao.gov/blog/while-thousands-applied-become-air-traffic-controllers-theres-still-shortage-we-looked-why"
   applications_per_posting: 18500     # "On average, the agency receives around 18,500 Track 1 applications to each posting" (FY2015-2023), full report
-  applicants_recent_years: 200000     # "about 200,000 applicants over the last several years", blog
   share_completing_pct: 2             # "Very few applicants—about 2%—qualify for and complete the full training process", blog
   years_to_certify: "2-6"             # "can take 2-6 years", highlights
-  medical_clearance_years: 2          # "the medical clearance process can take some applicants 2 years to complete", highlights
-  max_age_no_experience: 30           # Table 1, "Maximum age to apply", Track 1, full report
-
-families:
-  inherently_governmental_source: "FAR 7.503(a): \"Contracts shall not be used for the performance of inherently governmental functions\"; examples in 7.503(c) include the direct conduct of criminal investigations, adjudicatory functions, and awarding contracts: https://www.acquisition.gov/far/7.503"
-
-calc:                                       # GSA CALC ceiling rates (a live API: a new pull is a new snapshot)
-  api: "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/"
-  education_level: BA
-  min_years_experience: [0, 1]
-  page_size: 500
-  max_window: 10000                         # the API serves at most this many rows per filter; bigger slices are split
 
 # transcripts.ipynb / get_coursework_data.py (footnote on transcripts and coursework beyond minimum qualifications)
 coursework:

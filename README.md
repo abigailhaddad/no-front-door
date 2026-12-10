@@ -16,8 +16,6 @@ post's text, asserts it against the post's wording, and re-counts it a second wa
   (the [USAJobs historic API](https://developer.usajobs.gov/api-reference/get-api-historicjoa)), pinned to one revision.
   `data/entry_grade_postings.parquet` is every posting on a GS-type pay plan whose lowest grade is an entry grade.
   `data/department_postings.parquet` is every posting of one department in one year.
-- **GSA CALC ceiling rates** from the [CALC API](https://open.gsa.gov/api/dx-calc-api/): labor categories on GSA schedule
-  contracts asking for a bachelor's degree and zero or one year of experience (`data/calc_entry_rates.parquet`).
 - **PMF finalists**: the institution column of the finalist list on apply.pmf.gov, from the archived copy named in
   `config.yaml` (`data/pmf_finalist_institutions.csv`). Finalists' names are not kept.
 
@@ -29,10 +27,7 @@ subelement, series, pay plan, grade and category, for the footnote on one agency
 (appointment type and veteran status), and `data/trainee_hires.parquet` (agency,
 Pathways group and appointment type, for the long series of Pathways-group hires).
 
-**CALC is a live snapshot.** The CALC API has no version pin: pulling it again takes a new snapshot, and the count and
-median in the post can move. `get_data.py` pulls it only when `data/calc_entry_rates.parquet` is missing. The committed
-file is the snapshot the post uses, and its pull time is in the `_timestamp` column. The EHRI and postings sources are
-pinned (file list and dataset revision), so rebuilding them reproduces the same files.
+Every source is pinned (file list and dataset revision), so rebuilding them reproduces the same files.
 
 ## Checking the numbers
 
@@ -44,7 +39,7 @@ pinned (file list and dataset revision), so rebuilding them reproduces the same 
 3. re-counts it a second way and asserts the two agree exactly. Counts of hires are re-counted from the raw EHRI files in
    `data/raw/` with DuckDB SQL, without using the grouped files. Counts of postings are re-counted from the pinned
    HuggingFace month files, read over the network with DuckDB's JSON functions rather than the pandas path in
-   `get_data.py`. The CALC figures are re-read and re-counted by DuckDB straight from the parquet file;
+   `get_data.py`;
 4. prints the number next to its source with `say(...)`.
 
 Facts that come from outside the data (court rulings, GAO and MSPB reports, executive orders, company filings, the
@@ -78,7 +73,6 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
   entry grades include the FAA pay bands in `postings.department.entry_grades`.
 - PMF finalists are counted by the institution that issued the advanced degree. Schools of the universities in
   `pmf.merge_prefixes` are counted together.
-- CALC labor categories are counted once per contract and price.
 
 ## Weaknesses
 
@@ -100,7 +94,6 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
 - The FAA pay bands treated as entry grades are our reading of which bands sit at about GS-5 to GS-7.
 - The PMF list covers finalists who agreed to be listed, shows the graduate institution and not the undergraduate
   one, and is one class.
-- CALC shows what contractors may bill, not how many people they employ.
 
 ## Figures
 
@@ -126,9 +119,8 @@ HuggingFace sometimes answers 429 when many files are opened at once; the notebo
 ![All Pathways hires](figures/pathways_hires_total.png)
 ![PMF finalists by graduate institution](figures/pmf_finalists_by_institution.png)
 
-### Tech Force and contractors
+### Tech Force
 ![New hires under 25 at GS-14](figures/under25_gs14_by_year.png)
-![Entry-level contract labor rates](figures/contract_entry_labor_rates.png)
 
 ## Reproduce
 ```bash
@@ -156,6 +148,15 @@ the rules can miss phrasings; the unflagged sample in `sources/coursework_miss_c
 below the rate found; it measures what ads say, not what hiring managers do; reposted jobs count each time; some matches
 are agency template language that appears on every ad. OPM standards text in `sources/opm_qualification_standards.json`
 is used to separate preferences copied from OPM.
+
+## Job ads that cite the college graduate hiring authority
+
+[`authority_3115/`](authority_3115/) searches the text of every USAJobs ad opened in 2024 (same pinned revision as the other
+postings numbers) for the wording of 5 U.S.C. 3115, the college graduate hiring authority. `scan.py` pulls candidate ads,
+`summarize.py` keeps the ones that cite 3115 by name or by its regulation (5 CFR 315.614) and counts unique announcements,
+and `denominator.py` counts all 2024 postings. Outputs are in `authority_3115/out/`. Ads that only cite Public Law 115-232
+or only say "post-secondary student" are left out (counts in `scan` output): those phrases also appear in ads that use other
+authorities. The result is a lower bound: an ad that uses the authority without naming it is not counted.
 
 ## Archived sources
 

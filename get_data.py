@@ -1,10 +1,9 @@
 """Build data/ from the public sources. Run: python get_data.py
 
-Each output is built only if it is missing; delete a file to rebuild it. Every source is pinned except GSA CALC, a live API:
+Each output is built only if it is missing; delete a file to rebuild it. Every source is pinned:
 - OPM EHRI accession files from the HuggingFace mirror named in config.yaml (ehri.hf_dataset): exactly the monthly files listed
   in data/files_read.csv, downloaded to data/raw/ (not committed; post_numbers.ipynb re-counts from them as a second check).
 - USAJobs historic postings from the HuggingFace copy of the USAJobs historic API, at the revision in config.yaml (postings.revision).
-- GSA CALC ceiling rates from the CALC API. Rebuilding calc_entry_rates.parquet takes a new snapshot, so the post's numbers can move.
 - PMF finalists from the archived apply.pmf.gov page in config.yaml.
 """
 import re, html, json, time, pathlib, urllib.request, urllib.error
@@ -89,33 +88,6 @@ def department_postings(o):
     assert dp.control_number.is_unique, "a posting appears in two month files"
     dp.assign(paths=dp.paths_json.map(unpack("hiringPath")).map("|".join)).drop(columns="paths_json").to_parquet(o, index=False)
 build("department_postings.parquet", department_postings)
-
-# ---- GSA CALC: labor categories asking for a bachelor's and zero or one year of experience ----
-def calc(o):
-    CA = cfg["calc"]
-    def get(filters, extra):
-        q = "&".join(f"filter={f}" for f in filters) + extra
-        for i in range(1, 7):
-            try:
-                with urllib.request.urlopen(CA["api"] + "?" + q, timeout=60) as r: return json.load(r)
-            except urllib.error.HTTPError:
-                if i == 6: raise
-                time.sleep(20 * i)
-    count = lambda f: get(f, "&page_size=1")["aggregations"]["wage_stats"]["count"]
-    parts = []
-    for exp in CA["min_years_experience"]:
-        base = [f"education_level:{CA['education_level']}", f"min_years_experience:{exp}"]
-        got = 0
-        for sl in [base + [f"business_size:{b}"] for b in ("S", "O")]:   # split by business size to stay under the API's window
-            expect = count(sl); assert expect <= CA["max_window"], f"{sl} has {expect} rows; split it further"
-            rows, page = [], 1
-            while hits := get(sl, f"&ordering=id&page_size={CA['page_size']}&page={page}")["hits"]["hits"]:
-                rows += [h["_source"] for h in hits]; page += 1; time.sleep(0.3)
-            assert len(rows) == expect == len({r["id"] for r in rows}), f"{sl}: incomplete or duplicated pull"
-            parts.append(pd.DataFrame(rows)); got += len(rows)
-        assert got == count(base), "business-size slices don't add up to the total"
-    pd.concat(parts)[["idv_piid", "vendor_name", "labor_category", "current_price", "min_years_experience", "_timestamp"]].to_parquet(o, index=False)
-build("calc_entry_rates.parquet", calc)
 
 # ---- PMF finalists: the institution that issued each finalist's advanced degree. Names are not kept. ----
 def pmf(o):
