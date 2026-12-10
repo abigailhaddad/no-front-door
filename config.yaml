@@ -46,7 +46,7 @@ postings:
   hf_dataset: abigailhaddad/usajobs-scraping
   revision: b66a39bb42f7eadefc514bbede29382dc43d05b1   # pinned
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
-  window_last_month: 8                      # January through August of each year
+  window_last_month: 10                     # January through October of each year
   public_path: "The public"
   pathways_paths: ["Students", "Recent graduates"]
   internal_path: "Internal to an agency"
